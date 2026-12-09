@@ -5,6 +5,7 @@ import Home from './pages/Home';
 import Movies from './pages/Movies';
 import Series from './pages/Series';
 import Favorites from './pages/Favorites';
+import Detail from './pages/Detail'; 
 import './App.css';
 
 const HERO_IMAGE_URL = 'https://image.tmdb.org/t/p/original';
@@ -82,6 +83,16 @@ function App() {
                 <Favorites
                   setBackdrop={setBackdrop}
                   favorites={favorites}
+                  toggleFavorite={toggleFavorite}
+                  isFavorite={isFavorite}
+                />
+              }
+            />
+            <Route
+              path="/detail/:type/:id"
+              element={
+                <Detail
+                  setBackdrop={setBackdrop}
                   toggleFavorite={toggleFavorite}
                   isFavorite={isFavorite}
                 />

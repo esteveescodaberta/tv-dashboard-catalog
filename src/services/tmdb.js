@@ -29,3 +29,16 @@ export async function getTvByGenre(genreId) {
   const data = await response.json();
   return data.results || [];
 }
+
+export const getDetails = async (type, id) => {
+  const res = await fetch(`${BASE_URL}/${type}/${id}?api_key=${API_KEY}`);
+  return await res.json();
+};
+
+export const getWatchProviders = async (type, id) => {
+  const res = await fetch(`${BASE_URL}/${type}/${id}/watch/providers?api_key=${API_KEY}`);
+  const data = await res.json();
+  const esProviders = data.results?.ES;
+  // prioritize flatrate, then rent, then buy
+  return esProviders?.flatrate || esProviders?.rent || esProviders?.buy || [];
+};

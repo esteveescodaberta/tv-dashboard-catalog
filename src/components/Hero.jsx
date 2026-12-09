@@ -1,9 +1,13 @@
+import { useNavigate } from 'react-router-dom';
 import { Star, Heart } from 'lucide-react';
 
 export default function Hero({ movie, isFavorite, onToggleFavorite }) {
+
+  const navigate = useNavigate();
   if (!movie) return null;
 
   const liked = isFavorite ? isFavorite(movie.id) : false;
+  const mediaType = movie.title ? 'movie' : 'tv';
 
   return (
     <section className="hero">
@@ -34,7 +38,11 @@ export default function Hero({ movie, isFavorite, onToggleFavorite }) {
 
       <p className="hero-overview">{movie.overview}</p>
 
-      <button className="more-info-btn">More Info</button>
+      <button 
+        className="more-info-btn" onClick={() => navigate(`/detail/${mediaType}/${movie.id}`)}
+      >
+        More Info
+      </button>
     </section>
   );
 }
