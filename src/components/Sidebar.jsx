@@ -4,7 +4,7 @@ import { Home, Clapperboard, Tv, Heart } from 'lucide-react';
 const NAV_ITEMS = [
   { path: '/', icon: Home, label: 'Home' },
   { path: '/movies', icon: Clapperboard, label: 'Movies' },
-  { path: '/tv', icon: Tv, label: 'TV Shows' },
+  { path: '/series', icon: Tv, label: 'Series' },,
   { path: '/favorites', icon: Heart, label: 'Favorites' },
 ];
 

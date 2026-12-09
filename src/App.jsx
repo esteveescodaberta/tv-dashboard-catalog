@@ -3,7 +3,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Home from './pages/Home';
 import Movies from './pages/Movies';
-import TvShows from './pages/TvShows';
+import Series from './pages/Series';
 import Favorites from './pages/Favorites';
 import './App.css';
 
@@ -29,7 +29,7 @@ function App() {
           <Routes>
             <Route path="/" element={<Home setBackdrop={setBackdrop} />} />
             <Route path="/movies" element={<Movies setBackdrop={setBackdrop} />} />
-            <Route path="/tv" element={<TvShows setBackdrop={setBackdrop} />} />
+            <Route path="/series" element={<Series setBackdrop={setBackdrop} />} />
             <Route path="/favorites" element={<Favorites setBackdrop={setBackdrop} />} />
           </Routes>
         </main>
