@@ -37,6 +37,10 @@ export default function Series({ setBackdrop, toggleFavorite, isFavorite }) {
     setBackdrop(item.backdrop_path);
   };
 
+  const carouselTitle = selectedGenre
+    ? SERIES_GENRES.find((genre) => genre.id === selectedGenre)?.name
+    : 'Series';
+    
   return (
     <>
       <GenreFilter
@@ -50,7 +54,7 @@ export default function Series({ setBackdrop, toggleFavorite, isFavorite }) {
         onToggleFavorite={toggleFavorite} 
       />
       <MovieCarousel
-        title="Series"
+        title={carouselTitle}
         movies={series}
         selectedMovie={heroSeries}
         onSelect={handleSelectSeries}
