@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import Sidebar from './components/Sidebar';
 import Home from './pages/Home';
@@ -7,11 +7,30 @@ import Series from './pages/Series';
 import Favorites from './pages/Favorites';
 import './App.css';
 
-
-const HERO_IMAGE_URL = "https://image.tmdb.org/t/p/original";
+const HERO_IMAGE_URL = 'https://image.tmdb.org/t/p/original';
 
 function App() {
   const [backdrop, setBackdrop] = useState(null);
+  const [favorites, setFavorites] = useState(() => {
+    const saved = localStorage.getItem('tv-catalog-favorites');
+    return saved ? JSON.parse(saved) : [];
+  });
+
+  useEffect(() => {
+    localStorage.setItem('tv-catalog-favorites', JSON.stringify(favorites));
+  }, [favorites]);
+
+  const toggleFavorite = (item) => {
+    setFavorites((prev) => {
+      const exists = prev.some((fav) => fav.id === item.id);
+      if (exists) {
+        return prev.filter((fav) => fav.id !== item.id);
+      }
+      return [item, ...prev];
+    });
+  };
+
+  const isFavorite = (id) => favorites.some((fav) => fav.id === id);
 
   return (
     <BrowserRouter>
@@ -27,10 +46,47 @@ function App() {
 
         <main className="main-content">
           <Routes>
-            <Route path="/" element={<Home setBackdrop={setBackdrop} />} />
-            <Route path="/movies" element={<Movies setBackdrop={setBackdrop} />} />
-            <Route path="/series" element={<Series setBackdrop={setBackdrop} />} />
-            <Route path="/favorites" element={<Favorites setBackdrop={setBackdrop} />} />
+            <Route
+              path="/"
+              element={
+                <Home
+                  setBackdrop={setBackdrop}
+                  toggleFavorite={toggleFavorite}
+                  isFavorite={isFavorite}
+                />
+              }
+            />
+            <Route
+              path="/movies"
+              element={
+                <Movies
+                  setBackdrop={setBackdrop}
+                  toggleFavorite={toggleFavorite}
+                  isFavorite={isFavorite}
+                />
+              }
+            />
+            <Route
+              path="/series"
+              element={
+                <Series
+                  setBackdrop={setBackdrop}
+                  toggleFavorite={toggleFavorite}
+                  isFavorite={isFavorite}
+                />
+              }
+            />
+            <Route
+              path="/favorites"
+              element={
+                <Favorites
+                  setBackdrop={setBackdrop}
+                  favorites={favorites}
+                  toggleFavorite={toggleFavorite}
+                  isFavorite={isFavorite}
+                />
+              }
+            />
           </Routes>
         </main>
       </div>

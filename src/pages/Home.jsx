@@ -3,7 +3,7 @@ import { getPopularMovies } from '../services/tmdb';
 import Hero from '../components/Hero';
 import MovieCarousel from '../components/MovieCarousel';
 
-export default function Home({ setBackdrop }) {
+export default function Home({ setBackdrop, toggleFavorite, isFavorite }) {
   const [movies, setMovies] = useState([]);
   const [heroMovie, setHeroMovie] = useState(null);
 
@@ -27,7 +27,11 @@ export default function Home({ setBackdrop }) {
 
   return (
     <>
-      <Hero movie={heroMovie} />
+      <Hero 
+        movie={heroMovie}
+        isFavorite={isFavorite}
+        onToggleFavorite={toggleFavorite} 
+      />
       <MovieCarousel
         title="Recommended for You"
         movies={movies}

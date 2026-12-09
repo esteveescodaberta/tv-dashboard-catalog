@@ -14,7 +14,7 @@ const MOVIE_GENRES = [
   { id: 16, name: 'Animation' },
 ];
 
-export default function Movies({ setBackdrop }) {
+export default function Movies({ setBackdrop, toggleFavorite, isFavorite }) {
   const [movies, setMovies] = useState([]);
   const [heroMovie, setHeroMovie] = useState(null);
   const [selectedGenre, setSelectedGenre] = useState(null);
@@ -44,7 +44,10 @@ export default function Movies({ setBackdrop }) {
         selectedGenre={selectedGenre}
         onSelectGenre={setSelectedGenre}
       />
-      <Hero movie={heroMovie} />
+      <Hero movie={heroMovie}
+      isFavorite={isFavorite}
+      onToggleFavorite={toggleFavorite} 
+      />
       <MovieCarousel
         title="Movies"
         movies={movies}
