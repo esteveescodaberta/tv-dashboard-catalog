@@ -18,9 +18,13 @@ export default function Detail({ setBackdrop, toggleFavorite, isFavorite }) {
   const [item, setItem] = useState(null);
   const [providers, setProviders] = useState([]);
   const [similars, setSimilars] = useState([]);
+  const [primaryGenreId, setPrimaryGenreId] = useState(null);
+  const [page, setPage] = useState(1);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
 
   useEffect(() => {
     const loadDetail = async () => {
+      setPage(1);
       const [detailsData, providersData] = await Promise.all([
         getDetails(type, id),
         getWatchProviders(type, id),
@@ -30,7 +34,8 @@ export default function Detail({ setBackdrop, toggleFavorite, isFavorite }) {
       setProviders(providersData);
       setBackdrop(detailsData.backdrop_path);
 
-      const primaryGenreId = detailsData.genres?.[0]?.id || null;
+      const genreId = detailsData.genres?.[0]?.id || null;
+      setPrimaryGenreId(genreId);
       const similarResults =
         type === 'movie'
           ? await getMoviesByGenre(primaryGenreId)
@@ -41,6 +46,27 @@ export default function Detail({ setBackdrop, toggleFavorite, isFavorite }) {
 
     loadDetail();
   }, [type, id, setBackdrop]);
+
+  const handleLoadMore = async () => {
+    if (isLoadingMore) return;
+    setIsLoadingMore(true);
+
+    const nextPage = page + 1;
+    const moreResults =
+      type === 'movie'
+        ? await getMoviesByGenre(primaryGenreId, nextPage)
+        : await getTvByGenre(primaryGenreId, nextPage);
+
+    setSimilars((prev) => {
+      const existingIds = new Set(prev.map((m) => m.id));
+      const uniqueNew = moreResults.filter(
+        (m) => m.id !== Number(id) && !existingIds.has(m.id)
+      );
+      return [...prev, ...uniqueNew];
+    });
+    setPage(nextPage);
+    setIsLoadingMore(false);
+  };
 
   const handleSelectSimilar = (similarItem) => {
     navigate(`/detail/${type}/${similarItem.id}`);
@@ -114,6 +140,8 @@ export default function Detail({ setBackdrop, toggleFavorite, isFavorite }) {
           movies={similars}
           selectedMovie={null}
           onSelect={handleSelectSimilar}
+          onLoadMore={handleLoadMore}
+          isLoadingMore={isLoadingMore}
         />
       </div>
     </div>

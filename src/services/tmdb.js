@@ -12,19 +12,19 @@ export async function getPopularMovies() {
   return data.results || [];
 }
 
-export async function getMoviesByGenre(genreId) {
+export async function getMoviesByGenre(genreId, page = 1) {
   const url = genreId
-    ? `${BASE_URL}/discover/movie?api_key=${API_KEY}&language=en-US&with_genres=${genreId}`
-    : `${BASE_URL}/movie/popular?api_key=${API_KEY}&language=en-US`;
+    ? `${BASE_URL}/discover/movie?api_key=${API_KEY}&with_genres=${genreId}&page=${page}`
+    : `${BASE_URL}/movie/popular?api_key=${API_KEY}&page=${page}`;
   const response = await fetch(url);
   const data = await response.json();
   return data.results || [];
 }
 
-export async function getTvByGenre(genreId) {
+export async function getTvByGenre(genreId, page = 1) {
   const url = genreId
-    ? `${BASE_URL}/discover/tv?api_key=${API_KEY}&language=en-US&with_genres=${genreId}`
-    : `${BASE_URL}/tv/popular?api_key=${API_KEY}&language=en-US`;
+    ? `${BASE_URL}/discover/tv?api_key=${API_KEY}&with_genres=${genreId}&page=${page}`
+    : `${BASE_URL}/tv/popular?api_key=${API_KEY}&page=${page}`;
   const response = await fetch(url);
   const data = await response.json();
   return data.results || [];

@@ -1,7 +1,8 @@
 import { useRef } from 'react';
+import {MoreHorizontal} from 'lucide-react';
 import { IMAGE_URL } from '../services/tmdb';
 
-export default function MovieCarousel({ title, movies, selectedMovie, onSelect }) {
+export default function MovieCarousel({ title, movies, selectedMovie, onSelect, onLoadMore, isLoadingMore=false }) {
   const rowRef = useRef(null);
   const isDown = useRef(false);
   const startX = useRef(0);
@@ -35,6 +36,13 @@ export default function MovieCarousel({ title, movies, selectedMovie, onSelect }
     onSelect(movie);
   };
 
+  const handleLoadMoreClick = () => {
+    if (hasDragged.current || isLoadingMore) return;
+    onLoadMore();
+  };
+
+  const lastPoster = movies[movies.length - 1]?.poster_path;
+
   return (
     <section className="carousel-section">
       <h2 className="carousel-title">{title}</h2>
@@ -63,6 +71,18 @@ export default function MovieCarousel({ title, movies, selectedMovie, onSelect }
             </button>
           );
         })}
+
+        {onLoadMore && movies.length > 0 && (
+          <button
+            type="button"
+            className="poster-card load-more-card"
+            onClick={handleLoadMoreClick}
+            disabled={isLoadingMore}
+            aria-label="Load more"
+          >
+            <MoreHorizontal size={32} />
+          </button>
+        )}
       </div>
     </section>
   );
