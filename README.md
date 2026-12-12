@@ -9,6 +9,7 @@ A cinema-inspired movie and TV series catalog built with React and the TMDB API,
 
 🔗 **[Live Demo](https://tv-dashboard-catalog.netlify.app)**
 
+[![TV Dashboard Catalog Preview](./public/preview.png)](https://tv-dashboard-catalog.netlify.app) 
 
 ## Engineering Highlights
 
