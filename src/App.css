@@ -385,3 +385,76 @@ body {
   opacity: 0.5;
   cursor: wait;
 }
+
+
+.search-header {
+  position: sticky;
+  top: 0;
+  z-index: 15;
+  margin-left: -110px;
+  margin-right: -2.5rem;
+  padding: 1.5rem 2.5rem 1.25rem 110px;
+  background: linear-gradient(
+    to bottom,
+    rgba(11, 12, 16, 0.94) 65%,
+    rgba(11, 12, 16, 0) 100%
+  );
+}
+
+.search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 480px;
+  width: 100%;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1.1rem;
+  color: rgba(212, 208, 166, 0.75);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 0.75rem 2.75rem 0.75rem 3rem;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.search-input:focus {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #e5e1b8;
+  box-shadow: 0 0 16px rgba(229, 225, 184, 0.15);
+}
+
+.clear-search-btn {
+  position: absolute;
+  right: 0.9rem;
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0.25rem;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.clear-search-btn:hover {
+  color: #f5f2d0;
+  transform: scale(1.1);
+}

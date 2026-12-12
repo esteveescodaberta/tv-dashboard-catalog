@@ -4,6 +4,20 @@ const BASE_URL = 'https://api.themoviedb.org/3';
 export const IMAGE_URL = 'https://image.tmdb.org/t/p/w500';
 export const HERO_IMAGE_URL = 'https://image.tmdb.org/t/p/original';
 
+export const searchMulti = async (query, page = 1) => {
+  if (!query.trim()) return [];
+  const url = `${BASE_URL}/search/multi?api_key=${API_KEY}&query=${encodeURIComponent(
+    query
+  )}&page=${page}`;
+  const res = await fetch(url);
+  const data = await res.json();
+  return (data.results || []).filter(
+    (item) =>
+      (item.media_type === 'movie' || item.media_type === 'tv') &&
+      item.poster_path
+  );
+};
+
 export async function getPopularMovies() {
   const response = await fetch(
     `${BASE_URL}/movie/popular?api_key=${API_KEY}&language=en-US`
