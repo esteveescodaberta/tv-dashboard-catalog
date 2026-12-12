@@ -2,14 +2,20 @@
 
 A cinema-inspired movie and TV series catalog built with React and the TMDB API, designed for distraction-free browsing with dynamic full-bleed backdrops, real-time debounced search, and persistent favorites.
 
-![React](https://img.shields.io/badge/React-18+-20232A?style=flat&logo=react&logoColor=61DAFB)
-![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white)
-![React Router](https://img.shields.io/badge/React_Router-CA4245?style=flat&logo=react-router&logoColor=white)
-![Netlify](https://img.shields.io/badge/Netlify-00C7B7?style=flat&logo=netlify&logoColor=white)
+<p>
+  <img src="https://img.shields.io/badge/React-18+-20232A?style=flat&logo=react&logoColor=61DAFB" alt="React" />
+  <img src="https://img.shields.io/badge/Vite-646CFF?style=flat&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/React_Router-CA4245?style=flat&logo=react-router&logoColor=white" alt="React Router" />
+  <img src="https://img.shields.io/badge/Netlify-00C7B7?style=flat&logo=netlify&logoColor=white" alt="Netlify" />
+</p>
 
 🔗 **[Live Demo](https://tv-dashboard-catalog.netlify.app)**
 
-[![TV Dashboard Catalog Preview](./public/preview.png)](https://tv-dashboard-catalog.netlify.app) 
+<p align="center">
+  <a href="https://tv-dashboard-catalog.netlify.app">
+    <img src="./public/preview.png" alt="TV Dashboard Catalog Preview" width="80%" />
+  </a>
+</p>
 
 ## Engineering Highlights
 
