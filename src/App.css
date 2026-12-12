@@ -95,7 +95,7 @@ body {
   margin-top: 0.5rem;
 }
 
-/* Marge superior per a pàgines sense filtres (Home, Favorites) */
+
 .hero:first-child {
   margin-top: 2.5rem;
 }
@@ -122,7 +122,7 @@ body {
   max-width: 560px;
 }
 
-/* Botons del Hero */
+
 .hero-actions {
   display: flex;
   align-items: center;
@@ -166,7 +166,7 @@ body {
   color: #f5f2d0;
 }
 
-/* Estat buit de Favorites */
+
 .empty-favorites {
   margin: auto;
   text-align: center;
@@ -256,7 +256,6 @@ body {
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
 }
 
-/* GENRE FILTER com a header a amplada completa */
 .genre-filter {
   position: sticky;
   top: 0;
@@ -301,7 +300,7 @@ body {
   font-weight: 600;
 }
 
-/* Pàgina de detall */
+
 .detail-page {
   display: flex;
   align-items: flex-start;
